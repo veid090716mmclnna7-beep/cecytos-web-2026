@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delegaciones - Administración</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-admin">
+    <nav>
+        <a href="/panel_admin" class="logo">CEYTOS | ADMIN</a>
+        <ul>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+            <li><a href="/Panel">Volver al panel</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto titulo-manuscrito">🏢 Gestión de Delegaciones</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso subtitulo-manuscrito">Agrega, modifica o elimina las delegaciones del sistema</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="grid-2">
+            <!-- Formulario para agregar nueva delegación -->
+            <div class="tarjeta animar-texto animar-texto-retraso-2">
+                <h3>➕ Agregar Nueva Delegación</h3>
+                <form action="/admin/delegaciones/agregar" method="POST">
+                    <div class="grupo-input">
+                        <label>Nombre de la Delegación</label>
+                        <input type="text" name="nombre" required placeholder="Ej: Delegación Centro">
+                    </div>
+                    <div class="grupo-input">
+                        <label>Dirección Completa</label>
+                        <input type="text" name="direccion" required placeholder="Calle, número, colonia, ciudad">
+                    </div>
+                    <div class="grupo-input">
+                        <label>Contacto</label>
+                        <input type="text" name="contacto" placeholder="Teléfono o correo de contacto">
+                    </div>
+                    <button type="submit" class="boton boton-verde" style="width: 100%; margin-top: 1rem;">Guardar Delegación</button>
+                </form>
+            </div>
+
+            <!-- Lista de delegaciones existentes -->
+            <div class="tarjeta animar-texto animar-texto-retraso-2">
+                <h3>📋 Lista de Delegaciones</h3>
+                <div class="contenedor-tabla">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Dirección</th>
+                                <th>Contacto</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for delg in delegaciones %}
+                            <tr>
+                                <td>{{ delg.id_delegacion }}</td>
+                                <td>{{ delg.nombre }}</td>
+                                <td>{{ delg.direccion }}</td>
+                                <td>{{ delg.contacto or 'Sin dato' }}</td>
+                                <td style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                                    <button onclick="editar(
+                                        '{{ delg.id_delegacion }}',
+                                        '{{ delg.nombre | escape }}',
+                                        '{{ delg.direccion | escape }}',
+                                        '{{ delg.contacto | escape }}'
+                                    )" class="boton boton-oscuro" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Editar</button>
+
+                                    <a href="/admin/delegaciones/eliminar/{{ delg.id_delegacion }}"
+                                       onclick="return confirm('¿Seguro que quieres borrar esta delegación? Esta acción no se puede deshacer.')"
+                                       class="boton boton-rojo" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Eliminar</a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 2rem; color: var(--texto-tenue);">
+                                    No hay delegaciones registradas en el sistema
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario oculto para editar delegación -->
+        <div id="formEditar" class="tarjeta" style="display: none; margin-top: 2rem;">
+            <h3>✏️ Modificar Delegación</h3>
+            <form id="formEditarDelg" method="POST">
+                <div class="grupo-input">
+                    <label>Nombre de la Delegación</label>
+                    <input type="text" name="nombre" id="editar_nombre" required>
+                </div>
+                <div class="grupo-input">
+                    <label>Dirección Completa</label>
+                    <input type="text" name="direccion" id="editar_direccion" required>
+                </div>
+                <div class="grupo-input">
+                    <label>Contacto</label>
+                    <input type="text" name="contacto" id="editar_contacto">
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="boton boton-verde" style="flex: 2;">Guardar Cambios</button>
+                    <button type="button" onclick="cerrarEditar()" class="boton boton-oscuro" style="flex: 1;">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS - Panel de Administración</footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => {
+                        window.location = this.getAttribute('href');
+                    }, 300);
+                }
+            });
+        });
+
+        function editar(id, nombre, direccion, contacto) {
+            document.getElementById('formEditar').style.display = 'block';
+            document.getElementById('editar_nombre').value = nombre;
+            document.getElementById('editar_direccion').value = direccion;
+            document.getElementById('editar_contacto').value = contacto;
+            document.getElementById('formEditarDelg').action = `/admin/delegaciones/editar/${id}`;
+            window.scrollTo({ top: document.getElementById('formEditar').offsetTop - 30, behavior: 'smooth' });
+        }
+
+        function cerrarEditar() {
+            document.getElementById('formEditar').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

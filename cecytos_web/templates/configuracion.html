@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - CEYTOS</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-inicio">
+    <nav>
+        <a href="/Panel" class="logo">CEYTOS</a>
+        <ul>
+            <li><a href="/Panel">Volver al Panel</a></li>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h2 class="titulo-principal animar-texto">⚙️ Mi Cuenta</h2>
+        <p class="subtitulo animar-texto animar-texto-retraso">Edita tus datos personales</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tarjeta formulario animar-texto animar-texto-retraso-2">
+            <form action="/guardar_configuracion" method="POST">
+                <div class="grupo-input">
+                    <label>Nombre Completo</label>
+                    <input type="text" name="nombre" value="{{ usuario.nombre }}" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>Correo Electrónico</label>
+                    <input type="email" name="email" value="{{ usuario.email }}" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>Delegación</label>
+                    <select name="id_delegacion" required>
+                        {% for d in delegaciones %}
+                        <option value="{{ d.id_delegacion }}" {% if d.id_delegacion == usuario.id_delegacion %}selected{% endif %}>
+                            {{ d.nombre }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="grupo-input">
+                    <label>Nueva contraseña <small>(deja vacío para no cambiarla)</small></label>
+                    <input type="password" name="password" placeholder="Mínimo 4 caracteres">
+                </div>
+
+                <div class="grupo-input">
+                    <label>Confirmar contraseña</label>
+                    <input type="password" name="confirmar_password" placeholder="Repite la contraseña">
+                </div>
+
+                <button type="submit" class="boton boton-azul" style="width:100%">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS</footer>
+    <script>
+        document.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', e => {
+                if (a.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => window.location = a.getAttribute('href'), 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

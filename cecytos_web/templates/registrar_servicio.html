@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Servicio</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-aliado">
+    <nav>
+        <a href="/Panel" class="logo">← Volver</a>
+        <ul>
+            <li><a href="/Panel">Inicio</a></li>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto titulo-manuscrito">➕ Registrar Nuevo Servicio</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso subtitulo-manuscrito">Agrega un servicio nuevo para que otros usuarios puedan solicitarlo</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tarjeta formulario animar-texto animar-texto-retraso-2">
+            <form action="/procesar_registro_servicio" method="POST">
+                <div class="grupo-input">
+                    <label>Nombre del Servicio</label>
+                    <input type="text" name="nombre_servicio" required placeholder="Ej: Reparación de computadoras">
+                </div>
+                <div class="grupo-input">
+                    <label>Categoría</label>
+                    <input type="text" name="categoria" required placeholder="Ej: Tecnología, Salud, Mantenimiento...">
+                </div>
+                <div class="grupo-input">
+                    <label>Disponibilidad</label>
+                    <select name="disponibilidad" required>
+                        <option value="">-- Selecciona --</option>
+                        <option value="Disponible">Disponible</option>
+                        <option value="Ocupado">Ocupado</option>
+                    </select>
+                </div>
+                <div class="grupo-input">
+                    <label>Medio de Contacto</label>
+                    <input type="text" name="contacto" required placeholder="Teléfono, correo o dirección">
+                </div>
+                <div class="grupo-input">
+                    <label>Tu Nombre Completo</label>
+                    <input type="text" name="nombre_usuario" required placeholder="Tal cual aparece en tu cuenta">
+                </div>
+                <div class="grupo-input">
+                    <label>Tu Correo Electrónico</label>
+                    <input type="email" name="correo_usuario" required placeholder="El mismo que usaste para registrarte">
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="boton boton-verde" style="flex: 2;">Registrar Servicio</button>
+                    <button type="reset" class="boton boton-oscuro" style="flex: 1;">Limpiar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS</footer>
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location = this.getAttribute('href'); }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Roles - CEYTOS</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-admin">
+    <nav>
+        <a href="/admin/usuarios" class="logo">CEYTOS | ADMIN</a>
+        <ul>
+            <li><a href="/Panel">Volver al Panel</a></li>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto">🔧 Asignar Roles de Usuario</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso">Cambia el rol o convierte en administrador a usuarios</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tarjeta animar-texto animar-texto-retraso-2">
+            <div class="contenedor-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Rol Actual</th>
+                            <th>Tipo de Usuario</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usr in usuarios %}
+                        <tr>
+                            <td>{{ usr.id_usuario }}</td>
+                            <td>{{ usr.nombre }}</td>
+                            <td>{{ usr.email }}</td>
+                            <td><span class="estado {{ usr.rol }}">{{ usr.rol }}</span></td>
+                            <td>{{ usr.tipo }}</td>
+                            <td>
+                                <form action="/admin/cambiar_rol/{{ usr.id_usuario }}" method="POST" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                    <select name="nuevo_rol" style="padding: 0.4rem;">
+                                        <option value="ciudadano">Ciudadano</option>
+                                        <option value="empleado">Empleado</option>
+                                        <option value="admin">Administrador</option>
+                                    </select>
+                                    <input type="password" name="clave_admin" placeholder="Clave si es admin" style="width: auto; padding: 0.4rem;">
+                                    <button type="submit" class="boton boton-azul" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Actualizar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6" style="text-align: center;">No hay usuarios registrados</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS - Administración</footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Trámites - CEYTOS</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-ciudadano">
+    <nav>
+        <a href="/Panel" class="logo">CEYTOS</a>
+        <ul>
+            <li><a href="/Consultas">Ver Servicios</a></li>
+            <li><a href="/MisSolicitudes">Mis Solicitudes</a></li>
+            <li><a href="/Configuracion">Mi Cuenta</a></li>
+            <li><a href="/Ayuda">Ayuda</a></li>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h2 class="titulo-principal animar-texto">📋 Gestión de Trámites</h2>
+        <p class="subtitulo animar-texto animar-texto-retraso">Elige la operación que deseas realizar</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tarjeta animar-texto animar-texto-retraso-2" style="max-width: 700px; margin: 0 auto;">
+            <form action="/iniciar_tramite" method="POST">
+                <div style="margin-bottom: 2rem;">
+                    <label style="font-size: 1.1rem; margin-bottom: 1.5rem; display: block; color: var(--texto-claro);">Selecciona una opción:</label>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <label style="padding: 1rem; border: 1px solid var(--borde-vidrio); border-radius: 10px; cursor: pointer; transition: all 0.2s; color: var(--texto-claro); text-transform:none; font-weight:400;">
+                            <input type="radio" name="tramite_id" value="1" required style="margin-right: 1rem;"> 📝 Nueva solicitud de servicio
+                        </label>
+                        <label style="padding: 1rem; border: 1px solid var(--borde-vidrio); border-radius: 10px; cursor: pointer; transition: all 0.2s; color: var(--texto-claro); text-transform:none; font-weight:400;">
+                            <input type="radio" name="tramite_id" value="2" style="margin-right: 1rem;"> 📊 Ver estatus de mis solicitudes
+                        </label>
+                        <label style="padding: 1rem; border: 1px solid var(--borde-vidrio); border-radius: 10px; cursor: pointer; transition: all 0.2s; color: var(--texto-claro); text-transform:none; font-weight:400;">
+                            <input type="radio" name="tramite_id" value="3" style="margin-right: 1rem;"> 🔍 Consultar servicios disponibles
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="boton boton-azul" style="width: 100%;">Continuar</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS</footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location = this.getAttribute('href'); }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

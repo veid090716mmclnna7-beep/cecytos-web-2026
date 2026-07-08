@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - CEYTOS</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-admin">
+    <nav>
+        <a href="/" class="logo">CEYTOS | ADMIN</a>
+        <ul>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+            <li><a href="/Configuracion">Mi Cuenta</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto">👨‍💼 Panel de Administración</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso">Bienvenido, {{ usuario.nombre }}</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="grid-4">
+            <a href="/admin/usuarios" class="tarjeta animar-texto animar-texto-retraso-2" style="text-decoration: none; color: inherit; text-align: center;">
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">👥</h3>
+                <h4 style="margin-bottom: 0.8rem;">Gestionar Usuarios</h4>
+                <p>Ver y administrar cuentas registradas</p>
+            </a>
+
+            <a href="/admin/servicios" class="tarjeta animar-texto animar-texto-retraso-2" style="text-decoration: none; color: inherit; text-align: center;">
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">🛠️</h3>
+                <h4 style="margin-bottom: 0.8rem;">Ver Servicios</h4>
+                <p>Listado completo de servicios del sistema</p>
+            </a>
+
+            <a href="/admin/delegaciones" class="tarjeta animar-texto animar-texto-retraso-2" style="text-decoration: none; color: inherit; text-align: center;">
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">🏢</h3>
+                <h4 style="margin-bottom: 0.8rem;">Delegaciones</h4>
+                <p>Agregar, editar o eliminar delegaciones</p>
+            </a>
+
+            <a href="/admin/usuarios" class="tarjeta animar-texto animar-texto-retraso-2" style="text-decoration: none; color: inherit; text-align: center;">
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">🔧</h3>
+                <h4 style="margin-bottom: 0.8rem;">Asignar Roles</h4>
+                <p>Cambia el rol de cualquier usuario</p>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 CEYTOS - Panel de Administración
+    </footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => {
+                        window.location = this.getAttribute('href');
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

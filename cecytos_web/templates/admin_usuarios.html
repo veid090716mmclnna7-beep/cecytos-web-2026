@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios - Administración</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-admin">
+    <nav>
+        <a href="/admin/usuarios" class="logo">CEYTOS | ADMIN</a>
+        <ul>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+            <li><a href="/Panel">Volver al panel</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto titulo-manuscrito">👥 Gestión de Usuarios</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso subtitulo-manuscrito">Consulta, visualiza y elimina cuentas de usuario</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tarjeta animar-texto animar-texto-retraso-2">
+            <div class="contenedor-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Correo Electrónico</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usr in usuarios %}
+                        <tr>
+                            <td>{{ usr.id_usuario }}</td>
+                            <td>{{ usr.nombre }}</td>
+                            <td>{{ usr.email }}</td>
+                            <td><span class="estado {{ usr.rol }}">{{ usr.rol }}</span></td>
+                            <td>
+                                <!-- Formulario para cambiar rol -->
+                                <form action="/admin/cambiar_rol/{{ usr.id_usuario }}" method="POST" style="display: inline-flex; gap: 0.5rem; align-items: center; margin-right: 0.8rem;">
+                                    <select name="nuevo_rol" style="padding: 0.3rem 0.5rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--borde-vidrio); color: var(--texto-claro); font-size: 0.85rem;">
+                                        <option value="ciudadano" {% if usr.tipo == 'ciudadano' %}selected{% endif %}>Ciudadano</option>
+                                        <option value="empleado" {% if usr.tipo == 'empleado' %}selected{% endif %}>Empleado</option>
+                                        <option value="admin">Administrador</option>
+                                    </select>
+                                    <!-- Campo oculto para la clave de admin -->
+                                    <input type="password" name="clave_admin" placeholder="Clave" style="width: 80px; padding: 0.3rem 0.4rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--borde-vidrio); color: var(--texto-claro); font-size: 0.85rem;">
+                                    <button type="submit" class="boton boton-azul" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">Cambiar</button>
+                                </form>
+
+                                <!-- Botón eliminar original -->
+                                {% if usr.rol != 'admin' %}
+                                <a href="/admin/usuarios/eliminar/{{ usr.id_usuario }}" onclick="return confirm('¿Seguro que quieres eliminar este usuario? Se borrarán también sus servicios y solicitudes')" class="boton boton-rojo" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Eliminar</a>
+                                {% else %}
+                                <span style="color: var(--texto-tenue); font-style: italic;">Cuenta principal</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" style="text-align: center; color: var(--texto-tenue);">No hay usuarios registrados</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS - Panel de Administración</footer>
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location = this.getAttribute('href'); }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

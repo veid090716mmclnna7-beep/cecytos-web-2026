@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda y Soporte</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-inicio">
+    <nav>
+        <a href="/" class="logo">CEYTOS</a>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            {% if 'usuario_id' in session %}
+            <li><a href="/Panel">Mi Panel</a></li>
+            {% else %}
+            <li><a href="/Sesion">Iniciar Sesión</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto titulo-manuscrito">❓ Ayuda y Guía de Uso</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso subtitulo-manuscrito">Resuelve tus dudas sobre el funcionamiento del sistema</p>
+
+        <div class="grid-2">
+            <div class="tarjeta animar-texto animar-texto-retraso-2">
+                <h3>📌 ¿Cómo registrarse?</h3>
+                <p>Para crear tu cuenta solo ve a la opción "Registrarse", llena todos los datos con información real y selecciona tu delegación. Una vez enviado, ya podrás ingresar con tu usuario y contraseña.</p>
+            </div>
+
+            <div class="tarjeta animar-texto animar-texto-retraso-2">
+                <h3>📋 ¿Cómo hacer trámites?</h3>
+                <p>Al iniciar sesión, entra a la sección "Trámites". Ahí verás todas las opciones disponibles: solicitar empleo, pedir servicios, registrar servicios nuevos y ver el estado de tus solicitudes.</p>
+            </div>
+
+            <div class="tarjeta animar-texto animar-texto-retraso-2">
+                <h3>🔒 ¿Cómo proteger mi cuenta?</h3>
+                <p>Ve a "Configuración" para cambiar tu contraseña cuando lo necesites. Nunca compartas tus datos de acceso con nadie y cierra sesión cuando termines de usar el sistema.</p>
+            </div>
+
+            <div class="tarjeta animar-texto animar-texto-retraso-2">
+                <h3>📞 ¿Necesitas ayuda extra?</h3>
+                <p>Si tienes algún error o duda contáctanos en cecytos@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS</footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location = this.getAttribute('href'); }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

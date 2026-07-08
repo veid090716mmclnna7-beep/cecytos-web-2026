@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - CEYTOS</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-inicio">
+    <nav>
+        <a href="/" class="logo">CEYTOS</a>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/Registro">Registrarse</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+        <div class="tarjeta formulario animar-texto" style="width: 100%; max-width: 500px;">
+            <h2 style="text-align: center; color: var(--acento); margin-bottom: 2rem;">Acceso al Sistema</h2>
+
+            {% with mensajes = get_flashed_messages() %}
+                {% if mensajes %}
+                    <div class="alerta">{{ mensajes[0] }}</div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="/procesar_login" method="POST">
+                <div class="grupo-input">
+                    <label>Usuario o Correo Electrónico</label>
+                    <input type="text" name="usuario" required placeholder="Ingresa tu usuario o correo">
+                </div>
+
+                <div class="grupo-input">
+                    <label>Contraseña</label>
+                    <input type="password" name="contraseña" required placeholder="Escribe tu contraseña">
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button type="submit" class="boton boton-verde" style="width: 100%;">Ingresar</button>
+                </div>
+            </form>
+
+            <p style="text-align: center; margin-top: 2rem; color: var(--texto-medio);">¿No tienes cuenta? <a href="/Registro" style="font-weight: 600;">Regístrate aquí</a></p>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 CEYTOS
+    </footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => {
+                        window.location = this.getAttribute('href');
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

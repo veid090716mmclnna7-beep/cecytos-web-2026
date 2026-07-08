@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Mis Solicitudes</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-ciudadano">
+    <nav>
+        <a href="/Tramites" class="logo">← Volver a trámites</a>
+        <ul>
+            <li><a href="/Panel">Inicio</a></li>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto titulo-manuscrito">📊 Estado de Mis Solicitudes</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso subtitulo-manuscrito">Revisa en qué etapa se encuentran tus trámites</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tarjeta animar-texto animar-texto-retraso-2">
+            <div class="contenedor-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Solicitud</th>
+                            <th>Fecha</th>
+                            <th>Servicio</th>
+                            <th>Estado</th>
+                            <th>Comentarios</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sol in solicitudes %}
+                        <tr>
+                            <td>{{ sol.id_solicitud }}</td>
+                            <td>{{ sol.fecha }}</td>
+                            <td>{{ sol.servicio }}</td>
+                            <td><span class="estado {{ sol.estado }}">{{ sol.estado }}</span></td>
+                            <td>{{ sol.comentarios or 'Sin comentarios adicionales' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" style="text-align: center; color: var(--texto-tenue);">No has enviado ninguna solicitud todavía</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS</footer>
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location = this.getAttribute('href'); }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Servicios</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-aliado">
+    <nav>
+        <a href="/Panel" class="logo">CEYTOS</a>
+        <ul>
+            <li><a href="/Panel">Volver al Panel</a></li>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto titulo-manuscrito">🛠️ Mis Servicios Registrados</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso subtitulo-manuscrito">Visualiza y administra los servicios que has dado de alta</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tarjeta animar-texto animar-texto-retraso-2">
+            <div class="contenedor-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Disponibilidad</th>
+                            <th>Contacto</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for serv in servicios %}
+                        <tr>
+                            <td>{{ serv.id_servicio }}</td>
+                            <td>{{ serv.nombre }}</td>
+                            <td>{{ serv.categoria }}</td>
+                            <td>
+                                <span class="estado {% if serv.disponibilidad == 'Disponible' %}Aprobada{% else %}Pendiente{% endif %}">{{ serv.disponibilidad }}</span>
+                            </td>
+                            <td>{{ serv.contacto }}</td>
+                            <td>
+                                <a href="/EditarServicio/{{ serv.id_servicio }}" class="boton boton-verde" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Editar</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6" style="text-align: center; color: var(--texto-tenue);">No has registrado ningún servicio todavía</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+            <a href="/RegistrarServicio" class="boton boton-verde">Registrar Nuevo Servicio</a>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS</footer>
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location = this.getAttribute('href'); }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

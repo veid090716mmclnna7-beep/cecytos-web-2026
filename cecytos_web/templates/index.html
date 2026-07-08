@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - CEYTOS</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-inicio">
+    <nav>
+        <a href="/" class="logo">CEYTOS</a>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/Sesion">Iniciar Sesión</a></li>
+            <li><a href="/Registro">Registrarse</a></li>
+            <li><a href="/Ayuda">Ayuda</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <div class="hero">
+            <div class="hero-texto animar-texto">
+                <h1 class="titulo-principal">Bienvenido al Sistema de Gestión</h1>
+                <p class="subtitulo">Plataforma moderna para administrar servicios y trámites de forma eficiente. Accede a tus trámites, consulta servicios disponibles y gestiona tu cuenta desde cualquier lugar.</p>
+
+                <ul class="hero-lista animar-texto animar-texto-retraso">
+                    <li><span>✓</span> Registro rápido y seguro</li>
+                    <li><span>✓</span> Seguimiento en tiempo real</li>
+                    <li><span>✓</span> Interfaz intuitiva y moderna</li>
+                </ul>
+
+                <div class="hero-botones animar-texto animar-texto-retraso-2">
+                    <a href="/Registro" class="boton boton-verde">Comenzar Ahora</a>
+                    <a href="/Sesion" class="boton boton-oscuro">Ya tengo cuenta</a>
+                </div>
+            </div>
+
+            <div class="hero-imagen animar-texto animar-texto-retraso-2">
+                <img src="/static/robot.png" alt="Asistente robot CEYTOS">
+            </div>
+        </div>
+
+        <div class="tarjeta animar-texto animar-texto-retraso-3" style="max-width: 760px; margin: 1rem auto 0;">
+            <h3>¿Qué es CEYTOS?</h3>
+            <p>Es un sistema diseñado para facilitar la interacción entre usuarios y delegaciones, permitiendo realizar trámites, solicitar servicios y administrar información de forma digital y segura.</p>
+            <p style="margin-top: 1rem;">Todo tu historial y solicitudes quedan guardadas para que puedas consultarlas cuando lo necesites.</p>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 CEYTOS | Sistema de Gestión de Servicios Locales
+    </footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('/')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => {
+                        window.location = this.getAttribute('href');
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

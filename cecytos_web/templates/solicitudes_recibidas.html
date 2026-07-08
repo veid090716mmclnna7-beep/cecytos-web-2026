@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes Recibidas - CEYTOS</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="fade-in tema-aliado">
+    <nav>
+        <a href="/Panel" class="logo">CEYTOS</a>
+        <ul>
+            <li><a href="/MisServicios">Mis Servicios</a></li>
+            <li><a href="/Panel">Volver al Panel</a></li>
+            <li><a href="/cerrar_sesion">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor">
+        <h1 class="titulo-principal animar-texto">📩 Solicitudes Recibidas</h1>
+        <p class="subtitulo animar-texto animar-texto-retraso">Gestiona las solicitudes que han hecho a tus servicios</p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                <div class="alerta animar-texto animar-texto-retraso-2">{{ mensajes[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tarjeta animar-texto animar-texto-retraso-2">
+            <div class="contenedor-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha</th>
+                            <th>Usuario</th>
+                            <th>Servicio</th>
+                            <th>Comentarios</th>
+                            <th>Estado</th>
+                            <th>Actualizar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sol in solicitudes %}
+                        <tr>
+                            <td>{{ sol.id_solicitud }}</td>
+                            <td>{{ sol.fecha }}</td>
+                            <td>{{ sol.usuario }}</td>
+                            <td>{{ sol.servicio }}</td>
+                            <td>{{ sol.comentarios }}</td>
+                            <td><span class="estado {{ sol.estado }}">{{ sol.estado }}</span></td>
+                            <td>
+                                <form action="/cambiar_estado_solicitud/{{ sol.id_solicitud }}" method="POST" style="display: flex; gap: 0.5rem;">
+                                    <select name="estado" style="padding: 0.4rem;">
+                                        <option value="Pendiente" {% if sol.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                                        <option value="Aprobada" {% if sol.estado == 'Aprobada' %}selected{% endif %}>Aprobada</option>
+                                        <option value="Rechazada" {% if sol.estado == 'Rechazada' %}selected{% endif %}>Rechazada</option>
+                                    </select>
+                                    <button type="submit" class="boton boton-verde" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Actualizar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="7" style="text-align: center;">No tienes solicitudes pendientes</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 CEYTOS</footer>
+</body>
+</html>
